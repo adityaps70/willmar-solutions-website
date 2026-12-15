@@ -826,3 +826,5 @@ html{scroll-behavior:smooth}
 .hero2-visual{aspect-ratio:4/5;max-width:560px;width:100%;justify-self:end}
 .frame-video{object-position:center;background:#0B2A5B url(img/hero-sea3.jpg) center/cover no-repeat}
 @media (max-width:900px){.hero2-visual{aspect-ratio:4/5;max-width:520px;justify-self:center}}
+
+.ph-svc-cargo{background-image:url(img/svc-cargo.webp)}.ph-svc-sts{background-image:url(img/svc-sts.webp)}.ph-svc-audit{background-image:url(img/svc-audit.webp)}.ph-svc-nav{background-image:url(img/svc-nav.webp)}.ph-svc-sms{background-image:url(img/svc-sms.webp)}.ph-svc-incident{background-image:url(img/svc-incident.webp)}.ph-svc-consult{background-image:url(img/svc-consult.webp)}.ph-svc-training{background-image:url(img/svc-training.webp)}.ph-about-sg{background-image:url(img/about-singapore.webp)}

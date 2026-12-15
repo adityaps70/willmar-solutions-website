@@ -828,3 +828,14 @@ html{scroll-behavior:smooth}
 @media (max-width:900px){.hero2-visual{aspect-ratio:4/5;max-width:520px;justify-self:center}}
 
 .ph-svc-cargo{background-image:url(img/svc-cargo.webp)}.ph-svc-sts{background-image:url(img/svc-sts.webp)}.ph-svc-audit{background-image:url(img/svc-audit.webp)}.ph-svc-nav{background-image:url(img/svc-nav.webp)}.ph-svc-sms{background-image:url(img/svc-sms.webp)}.ph-svc-incident{background-image:url(img/svc-incident.webp)}.ph-svc-consult{background-image:url(img/svc-consult.webp)}.ph-svc-training{background-image:url(img/svc-training.webp)}.ph-about-sg{background-image:url(img/about-singapore.webp)}
+
+/* mobile fixes (Dec 2026) */
+.field .req{color:var(--red,#D7263D)}
+@media (max-width:900px){
+  .contact-grid .form{order:-1}
+  .detail dt,.field .hint,.form-foot small,.footer h5,.footer .bottom{color:#566580}
+  .footer .bottom a{color:inherit}
+  .footer ul a{display:inline-block;padding:5px 0}
+  .field input[type=date]{-webkit-appearance:none;appearance:none;min-height:50px;text-align:left}
+  .field input,.field select,.field textarea{font-size:16px}
+}

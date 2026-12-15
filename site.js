@@ -60,23 +60,23 @@
     var m = /(?:^|&)service=([^&]+)/.exec(q);
     if (m && sel){ var v = decodeURIComponent(m[1]); if ([].some.call(sel.options, function(o){return o.value===v;})) sel.value = v; }
     var msg = form.querySelector('#form-msg');
-    var nextField = form.querySelector('#f-next');
-    var back = location.origin + location.pathname + '?sent=1' + (COMBINED ? '#/contact' : '');
-    if (nextField) nextField.value = back;
-    var sentQ = COMBINED ? location.search : location.search;
-    if (/(?:\?|&)sent=1(?:&|$)/.test(sentQ)){
-      msg.innerHTML = '<strong>Thank you — your enquiry has been received.</strong> Willmar Solutions will review the details and reply to the email address you provided.';
-      msg.classList.add('show','ok');
-      form.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(f){ if (f.type !== 'submit') f.value = ''; });
-      setTimeout(function(){ msg.scrollIntoView({behavior:'smooth', block:'center'}); }, 300);
-      try { history.replaceState(null, '', location.pathname + (COMBINED ? '#/contact' : '')); } catch(e){}
-    }
     form.addEventListener('submit', function(ev){
-      var name = form.querySelector('#f-name').value.trim(), email = form.querySelector('#f-email').value.trim();
-      var ok = name && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-      if(!ok){ ev.preventDefault(); msg.textContent = 'Please add your name and a valid email address so we can reply.'; msg.classList.remove('ok'); msg.classList.add('show'); return; }
-      var btn = form.querySelector('button[type=submit] span'); if (btn) btn.textContent = 'Sending…';
-      form.querySelector('button[type=submit]').disabled = true;
+      ev.preventDefault();
+      var val = function(id){ var el = form.querySelector(id); return el ? el.value.trim() : ''; };
+      var name = val('#f-name'), email = val('#f-email');
+      if(!(name && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))){ msg.textContent = 'Please add your name and a valid email address so we can reply.'; msg.classList.remove('ok'); msg.classList.add('show'); return; }
+      var svc = sel && sel.value ? sel.options[sel.selectedIndex].text : '';
+      var d = val('#f-date');
+      if (d){ var p = d.split('-'); if (p.length === 3) d = p[2] + '/' + p[1] + '/' + p[0]; }
+      var rows = [['Name', name], ['Company', val('#f-company')], ['Email', email], ['Telephone / WhatsApp', val('#f-phone')], ['Service required', svc], ['Vessel / Location', val('#f-vessel')], ['Required date', d]];
+      var body = 'Dear Willmar Solutions,\n\nPlease find my enquiry below.\n\n';
+      rows.forEach(function(r){ if (r[1]) body += r[0] + ': ' + r[1] + '\n'; });
+      var note = val('#f-message'); if (note) body += '\nMessage:\n' + note + '\n';
+      body += '\n(Attach any documents or photographs to this email.)\n\nRegards,\n' + name;
+      var subject = 'Enquiry' + (svc ? ' — ' + svc : '') + ' — ' + name;
+      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      msg.innerHTML = '<strong>Your email app should now open with the enquiry ready to send.</strong> If it doesn\'t, email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> directly.';
+      msg.classList.add('show','ok');
     });
   }
 

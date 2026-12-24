@@ -185,6 +185,34 @@
     var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ g.classList.remove('lazy-bg'); o.disconnect(); } }); },{rootMargin:'600px 0px'}); o.observe(g);
   })();
 
+  // motion pass: word-rise headings, image wipes, hero parallax, reading progress
+  (function(){
+    var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches; if(rm||!('IntersectionObserver' in window)) return;
+    // split section headings into words
+    document.querySelectorAll('main .h2, .page-hero h1, .svc-group-head .h3, .pta-head .h3').forEach(function(h){
+      if(h.closest('.hero3')||h.dataset.split) return; h.dataset.split='1';
+      var n=0; (function walk(node){ [].slice.call(node.childNodes).forEach(function(c){
+        if(c.nodeType===3){ var frag=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(function(t){ if(!t) return; if(/^\s+$/.test(t)){ frag.appendChild(document.createTextNode(t)); return; } var w=document.createElement('span'); w.className='w'; var i=document.createElement('i'); i.style.setProperty('--wi',n++); i.textContent=t; w.appendChild(i); frag.appendChild(w); }); c.parentNode.replaceChild(frag,c); }
+        else if(c.nodeType===1) walk(c); }); })(h);
+      h.classList.add('split-words');
+      if(h.getBoundingClientRect().top>innerHeight*0.9) h.classList.add('pre');
+    });
+    // image wipes
+    document.querySelectorAll('.page-hero-img, .exp-img, .svc-row-img').forEach(function(el){ el.classList.add('wipe'); if(el.getBoundingClientRect().top>innerHeight*0.92) el.classList.add('pre'); });
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove('pre'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -12% 0px'});
+    document.querySelectorAll('.split-words.pre, .wipe.pre').forEach(function(el){ io.observe(el); });
+    // more things rise in
+    document.querySelectorAll('.prose > p, .facts .fact, .pta-stat, .pta-hero, .team-intro, .network, .contact-side .card, .form').forEach(function(el,k){ if(el.classList.contains('rv')) return; if(el.getBoundingClientRect().top>innerHeight){ el.classList.add('rv','pre'); el.style.setProperty('--i',k%4); io.observe(el); } });
+    // hero parallax
+    var slides=document.querySelector('.hero3 .slides'), inner=document.querySelector('.hero3-inner');
+    var bar=document.createElement('div'); bar.className='read-progress'; document.body.appendChild(bar);
+    var tick=false;
+    function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(function(){ var y=scrollY;
+      if(slides && y<innerHeight*1.2){ slides.style.transform='translate3d(0,'+(y*0.25).toFixed(1)+'px,0)'; if(inner && innerWidth>900) inner.style.opacity=Math.max(0,1-y/(innerHeight*0.85)).toFixed(3); }
+      var max=document.documentElement.scrollHeight-innerHeight; bar.style.setProperty('--p',max>0?(y/max).toFixed(4):0); tick=false; }); }
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  })();
+
   window.addEventListener('hashchange', route);
   route();
 })();

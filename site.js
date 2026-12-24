@@ -154,6 +154,30 @@
     else { var pr = hv.play && hv.play(); if (pr && pr.catch) pr.catch(function(){}); }
   }
 
+
+  // hero slideshow (two photographs, cross-fade with drift)
+  (function(){
+    var hero=document.querySelector('.hero3'); if(!hero) return;
+    var slides=hero.querySelectorAll('.slide'), tabs=hero.querySelectorAll('.hero3-tabs button'), bar=hero.querySelector('.hero3-tabs');
+    var ms=7000, i=0, timer=null, rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hero.style.setProperty('--slide-ms', ms+'ms');
+    function show(n){ i=(n+slides.length)%slides.length;
+      slides.forEach(function(s,k){ s.classList.toggle('is-on',k===i); });
+      tabs.forEach(function(t,k){ var on=k===i; t.classList.remove('on'); void t.offsetWidth; if(on) t.classList.add('on'); t.setAttribute('aria-selected',on?'true':'false'); }); }
+    function start(){ stop(); if(!rm) timer=setInterval(function(){ show(i+1); }, ms); }
+    function stop(){ if(timer) clearInterval(timer); timer=null; }
+    tabs.forEach(function(t,k){ t.addEventListener('click',function(){ show(k); start(); }); });
+    document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+    start();
+  })();
+
+  // keep the back-to-top button off the enquiry button on phones
+  (function(){
+    var tt=document.getElementById('to-top'), sb=document.querySelector('#enquiry button[type=submit]');
+    if(!tt||!sb||!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(es){ es.forEach(function(e){ tt.classList.toggle('hide-near', e.isIntersecting); }); }).observe(sb);
+  })();
+
   window.addEventListener('hashchange', route);
   route();
 })();

@@ -1128,3 +1128,11 @@ html,body{overflow-x:clip}
   .risk-points{position:static;background:var(--navy)}
   .risk-points li{padding:14px 12px;font-size:14.5px}
 }
+/* Home risk section: lighter text */
+#about-home .side{gap:26px;padding-top:6px}
+.risk-lead{font-size:clamp(17px,1.35vw,19px);line-height:1.65;color:var(--text);max-width:46ch}
+.who-label{font-size:14px;color:var(--deep);margin-bottom:12px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:9px 15px;border-radius:999px;background:var(--white);border:1px solid var(--line);color:var(--ink);font-size:15px;transition:border-color .25s,transform .25s}
+.chips li:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+@media (min-width:901px){#about-home .pillars-head{align-items:center}#about-home .risk-col .h2{margin-bottom:4px}}

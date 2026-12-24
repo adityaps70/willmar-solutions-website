@@ -1109,3 +1109,22 @@ html,body{overflow-x:clip}
 @media (max-width:900px){
   .hero3 .slide-bulk{background:url(img/hero-slide-bulk-wide.webp) no-repeat center 42% / 135% auto,radial-gradient(120% 80% at 50% 40%,#1c4a7c 0%,#163f6c 50%,#0d2c55 100%)}
 }
+/* Home: "Managing Marine Risk" left column filled */
+#about-home .pillars-head{align-items:start;margin-bottom:0}
+.risk-col{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
+.risk-media{position:relative;border-radius:var(--r-card);overflow:hidden;aspect-ratio:16/10;box-shadow:0 30px 70px rgba(14,40,93,.18);background:#0B1F4C}
+.risk-media .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.risk-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,22,52,0) 45%,rgba(7,22,52,.82) 100%)}
+.ph-home-risk{background-image:url(img/home-risk.webp)}
+.risk-points{position:absolute;left:0;right:0;bottom:0;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0;padding:0}
+.risk-points li{padding:16px 20px;color:#fff;font-family:var(--display);font-size:clamp(15px,1.3vw,18px);letter-spacing:-.01em;line-height:1.25;border-left:1px solid rgba(255,255,255,.18)}
+.risk-points li:first-child{border-left:0}
+.risk-points span{display:block;font-family:var(--body);font-size:13.5px;color:rgba(255,255,255,.75);margin-bottom:4px;letter-spacing:0}
+@media (max-width:640px){.risk-media{aspect-ratio:4/3}.risk-points li{padding:12px 12px;font-size:14px}.risk-points span{font-size:12.5px}}
+@media (max-width:640px){
+  .risk-media{aspect-ratio:auto}
+  .risk-media .ph{position:relative;inset:auto;height:220px}
+  .risk-media::after{display:none}
+  .risk-points{position:static;background:var(--navy)}
+  .risk-points li{padding:14px 12px;font-size:14.5px}
+}

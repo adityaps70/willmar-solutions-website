@@ -198,7 +198,7 @@
       if(h.getBoundingClientRect().top>innerHeight*0.9) h.classList.add('pre');
     });
     // image wipes
-    document.querySelectorAll('.page-hero-img, .exp-img, .svc-row-img').forEach(function(el){ el.classList.add('wipe'); if(el.getBoundingClientRect().top>innerHeight*0.92) el.classList.add('pre'); });
+    document.querySelectorAll('.page-hero-img, .exp-img, .svc-row-img, .risk-media').forEach(function(el){ el.classList.add('wipe'); if(el.getBoundingClientRect().top>innerHeight*0.92) el.classList.add('pre'); });
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove('pre'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -12% 0px'});
     document.querySelectorAll('.split-words.pre, .wipe.pre').forEach(function(el){ io.observe(el); });
     // more things rise in

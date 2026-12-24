@@ -974,7 +974,7 @@ html,body{overflow-x:clip}
   .to-top{right:14px;bottom:14px}
   .to-top.hide-near{opacity:0;visibility:hidden}
 }
-@media (max-width:420px){.why-grid{grid-template-columns:1fr!important}}
+
 .footer .bottom .credits-line{flex-basis:100%;font-size:12.5px}
 .footer .bottom .credits-line a{text-decoration:underline}
 @media (max-width:900px){
@@ -990,3 +990,55 @@ html,body{overflow-x:clip}
 @media (max-width:900px){.hero3 .slides{height:56vh}.hero3-shade{background:linear-gradient(180deg,rgba(5,18,45,.45) 0%,rgba(5,18,45,0) 16%,rgba(5,18,45,0) 26vh,#05122D 56vh)}}
 @media (max-width:640px){.member{grid-template-columns:120px minmax(0,1fr)!important}.member .m-photo{width:104px!important;height:130px!important;max-width:104px;flex:none}}
 @media (min-width:901px){.hero3 .slide:nth-child(2){background-size:auto 125%;background-position:8% 50%}}
+
+/* ===== UI/UX audit fixes (24 Dec 2026) ===== */
+/* headings renamed for structure keep their old look */
+.svc .card-title{color:#fff;margin:0;font-size:clamp(21px,2vw,26px);letter-spacing:-0.03em;line-height:1.2}
+.why .why-title{color:#fff;font-size:21px;margin-top:auto;letter-spacing:-0.03em;line-height:1.2}
+.step .h4{margin-bottom:8px}
+.contact-side h2.h4{font-size:clamp(21px,2vw,26px)}
+/* readable secondary text everywhere */
+.footer .bottom,.footer .bottom a,.detail dt,.field .hint,.form-foot small,.page-hero .crumbs{color:#566580}
+.footer h5{color:var(--ink)}
+.footer .bottom{font-size:14px}
+.footer .bottom .credits-line{font-size:13.5px}
+/* comfortable link targets */
+.footer ul a,.footer .contact-line a{display:inline-block;padding:6px 0}
+.footer .bottom a{display:inline-block;padding:4px 0}
+.detail dd a{display:inline-block;padding:6px 0}
+.page-hero .crumbs{font-size:14px}
+.field label{font-size:14.5px}
+.field .hint,.form-foot small{font-size:14px}
+.svc-num{font-size:13.5px}
+.svc-num.static{color:#fff}
+/* scope lists: first four visible, the rest on demand */
+.more.scope summary{margin-top:6px;font-size:14.5px}
+.more.scope .ticks{margin-top:10px}
+/* lazy card images on Home */
+.js .svc-grid.lazy-bg .ph{background-image:none!important}
+@media (max-width:640px){
+  /* team: photo, name and role in a row; bio full width */
+  .member{display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;column-gap:14px;padding:16px;align-items:start}
+  .member .m-photo{grid-column:1;grid-row:1 / span 2;width:84px!important;height:104px!important;margin:0;border-radius:14px}
+  .member .m-body{display:contents}
+  .member .m-name{grid-column:2;grid-row:1;align-self:end;font-size:19px}
+  .member .m-role{grid-column:2;grid-row:2;align-self:start;font-size:14px;margin:4px 0 0}
+  .member .m-body > p:not(.m-role),.member .more{grid-column:1 / -1;margin-top:12px}
+  /* footer links in two columns */
+  .footer .cols{grid-template-columns:1fr 1fr!important;gap:28px 20px}
+  .footer .cols > div:first-child,.footer .cols > div:last-child{grid-column:1 / -1}
+  .footer .cols > div:nth-child(2) ul{columns:1}
+  .footer ul a{padding:8px 0}
+  /* small labels */
+  .svc-num,.page-hero .crumbs,.field label{font-size:15px}
+  .footer .bottom{font-size:14px}
+}
+@media (max-width:640px){.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:339px){.why-grid{grid-template-columns:1fr!important}}
+@media (max-width:640px){
+  .footer .cols > div:nth-child(2){grid-column:1 / -1}
+  .footer .cols > div:nth-child(2) ul{columns:2;column-gap:16px}
+  .footer .cols > div:nth-child(3){grid-column:1 / -1}
+  .footer .cols > div:nth-child(3) ul{display:flex;flex-wrap:wrap;gap:0 20px}
+}
+@media (max-width:640px){.footer .cols > div:nth-child(2) li{break-inside:avoid}.footer .cols > div:nth-child(2) ul a{display:block;padding:7px 0}}

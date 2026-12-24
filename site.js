@@ -178,6 +178,13 @@
     new IntersectionObserver(function(es){ es.forEach(function(e){ tt.classList.toggle('hide-near', e.isIntersecting); }); }).observe(sb);
   })();
 
+  // load Home service-card photos only as they approach the screen
+  (function(){
+    var g=document.querySelector('.svc-grid.lazy-bg'); if(!g) return;
+    if(!('IntersectionObserver' in window)){ g.classList.remove('lazy-bg'); return; }
+    var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ g.classList.remove('lazy-bg'); o.disconnect(); } }); },{rootMargin:'600px 0px'}); o.observe(g);
+  })();
+
   window.addEventListener('hashchange', route);
   route();
 })();

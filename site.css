@@ -1483,3 +1483,25 @@ body{font-size:17px}
   .cta-band::before{background:linear-gradient(180deg,rgba(7,22,52,.86) 0%,rgba(7,22,52,.7) 60%,rgba(7,22,52,.35) 100%)}
 }
 .head-wa{white-space:nowrap}.head-wa svg{flex:none}
+/* hover text on bright photos: the shade rises with the words */
+.sv::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,18,45,.9) 0%,rgba(5,18,45,.78) 55%,rgba(5,18,45,.1) 90%);opacity:0;transition:opacity .4s}
+@media (min-width:901px){.wall li:nth-child(n+3) .sv:hover::before,.wall li:nth-child(n+3) .sv:focus-visible::before{opacity:1}}
+
+/* Home: jobs done, in numbers */
+.record{background:var(--mist);padding-block:clamp(64px,7vw,104px)}
+.record .crew-head{margin-bottom:clamp(28px,3.4vw,48px)}
+.rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.6vw,40px);margin:0}
+.rec>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;border-top:1px solid rgba(14,40,93,.22);padding:20px 0 0}
+.rec dt{font-size:17px;color:var(--ink);line-height:1.4}
+.rec dd{margin:0;font-family:var(--display);font-size:clamp(44px,4.6vw,72px);line-height:1;letter-spacing:-.04em;color:var(--deep)}
+.rec .rec-main{grid-column:1/-1;border-top:0;padding:0 0 clamp(28px,3.4vw,48px);flex-direction:row-reverse;align-items:baseline;justify-content:flex-end;gap:24px}
+.rec-main dd{font-size:clamp(64px,13vw,196px);line-height:.9;letter-spacing:-.055em;color:var(--navy);white-space:nowrap}
+.rec-main dd small{font-size:.42em;letter-spacing:-.03em}
+.rec-main dt{font-size:clamp(17px,1.5vw,22px);max-width:11ch}
+.rec-where{display:flex;flex-wrap:wrap;gap:6px 26px;margin:clamp(28px,3vw,44px) 0 0;font-size:16px;color:var(--text)}
+.crew-foot{justify-content:flex-end}
+@media (max-width:900px){
+  .rec{grid-template-columns:1fr 1fr;gap:26px 20px}
+  .rec .rec-main{flex-direction:column-reverse;align-items:flex-start;gap:12px;padding-bottom:8px}.rec-main dt{max-width:none}
+  .crew-foot{justify-content:flex-start}
+}
